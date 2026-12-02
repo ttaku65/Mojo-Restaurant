@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3eee4"><title>Rezerwacja | MOJO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3eee4;--ink:#1d211a;--green:#253e2e;--red:#9d2b24;--line:#d8d1c5;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 28px}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.logo{font-size:28px;font-weight:700;letter-spacing:5px}.logo small{display:block;font-size:9px;letter-spacing:2px;font-weight:500}.back{font-size:13px;font-weight:600}.layout{display:grid;grid-template-columns:1fr .95fr;gap:70px;padding:58px 0 90px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:700}.intro h1{font:clamp(42px,6vw,76px)/1.02 var(--serif);font-weight:400;margin:15px 0 18px;letter-spacing:-1.5px}.intro p{line-height:1.8;color:#65675f;max-width:430px}.photo{margin-top:34px;height:340px;overflow:hidden;background:#d9d0c1}.photo img{width:100%;height:100%;object-fit:cover;display:block}.formbox{background:#fffaf2;padding:34px;border:1px solid var(--line);box-shadow:0 18px 50px #392b1510}.formbox h2{font:32px var(--serif);font-weight:400;margin:0 0 24px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:600;color:#55584f}input,select,textarea{width:100%;border:1px solid #d8d1c5;background:#fff;padding:13px 12px;font:14px var(--sans);color:var(--ink);border-radius:0}input:focus,select:focus,textarea:focus{outline:2px solid #253e2e55;border-color:var(--green)}textarea{min-height:84px;resize:vertical}.submit{width:100%;border:0;background:var(--green);color:white;padding:16px;font:600 13px var(--sans);letter-spacing:.5px;cursor:pointer;margin-top:22px}.submit:disabled{opacity:.55;cursor:not-allowed}.note{font-size:11px;line-height:1.6;color:#77786f;margin:13px 0 0}.status{display:none;margin-top:18px;padding:14px;background:#e8eee6;font-size:13px;line-height:1.6}.status.error{background:#f5e3df;color:#79231e}.footer{border-top:1px solid var(--line);padding:24px 0;font-size:11px;color:#77786f;display:flex;justify-content:space-between}
+@media(max-width:800px){.layout{grid-template-columns:1fr;gap:32px;padding:38px 0 60px}.photo{height:250px}.formbox{padding:24px}.wrap{padding:0 18px}.nav{height:70px}.footer{gap:10px;flex-direction:column}}
+@media(max-width:420px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style></head><body>
+<div class="wrap"><nav class="nav"><a class="logo" href="index.html">MOJO<small>KUCHNIA & PRZYJACIELE</small></a><a class="back" href="index.html">← Wróć na stronę</a></nav>
+<main class="layout"><section class="intro"><div class="eyebrow">MOJO · Lublin</div><h1>Zarezerwuj<br><em>swój stolik.</em></h1><p>Spotkajmy się przy dobrym jedzeniu. Wyślij rezerwację — zespół MOJO potwierdzi ją po sprawdzeniu dostępności.</p>
+<div class="photo"><img src="mojo-3.jpg" onerror="this.onerror=null;this.src='mojo-food.jpg'" alt="Dania MOJO" loading="eager"></div></section>
+<section class="formbox"><h2>Rezerwacja</h2><form id="bookingForm"><div class="fields">
+<div class="field"><label for="date">Data</label><input id="date" type="date" required></div>
+<div class="field"><label for="time">Godzina</label><select id="time" required><option value="">Najpierw wybierz datę</option></select></div>
+<div class="field"><label for="guests">Liczba osób</label><select id="guests" required><option value="1">1 osoba</option><option value="2" selected>2 osoby</option><option value="3">3 osoby</option><option value="4">4 osoby</option><option value="5">5 osób</option><option value="6">6 osób</option><option value="7">7 osób</option><option value="8">8 osób</option></select></div>
+<div class="field"><label for="name">Imię i nazwisko</label><input id="name" autocomplete="name" required maxlength="100" placeholder="Twoje imię"></div>
+<div class="field"><label for="phone">Telefon</label><input id="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+48 ..."></div>
+<div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required maxlength="200" placeholder="adres@email.pl"></div>
+<div class="field full"><label for="note">Dodatkowe informacje (opcjonalnie)</label><textarea id="note" maxlength="500" placeholder="Np. krzesełko dla dziecka, okazja..."></textarea></div>
+</div><button class="submit" id="submit" type="submit">WYŚLIJ PROŚBĘ O REZERWACJĘ</button><p class="note">Rezerwacja nie jest potwierdzona do momentu akceptacji przez MOJO. Jeśli formularz nie jest połączony z systemem rezerwacji, przygotuje wiadomość e-mail — należy ją wysłać z aplikacji pocztowej. Wysyłając formularz, zgadzasz się na kontakt w sprawie rezerwacji.</p><div class="status" id="status" role="status"></div></form></section></main>
+<footer class="footer"><span>MOJO · KUCHNIA & PRZYJACIELE</span><span>Rezerwacje online · SiteNova</span></footer></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+<script>
+const configured=window.MOJO_SUPABASE_URL&&!window.MOJO_SUPABASE_URL.includes("YOUR-PROJECT")&&window.MOJO_SUPABASE_ANON_KEY&&!window.MOJO_SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
+const db=configured&&window.supabase?window.supabase.createClient(window.MOJO_SUPABASE_URL,window.MOJO_SUPABASE_ANON_KEY):null;
+const form=document.getElementById('bookingForm'),dateEl=document.getElementById('date'),timeEl=document.getElementById('time'),guestsEl=document.getElementById('guests'),statusEl=document.getElementById('status'),submit=document.getElementById('submit');
+const today=new Date();dateEl.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+function msg(text,error=false){statusEl.style.display='block';statusEl.className='status'+(error?' error':'');statusEl.textContent=text}
+function manualTimes(){timeEl.innerHTML='<option value="">Wybierz godzinę</option>';for(let mins=660;mins<=1380;mins+=30){const v=String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');const o=document.createElement('option');o.value=v;o.textContent=v;timeEl.appendChild(o)}}
+async function loadTimes(){
+ if(!dateEl.value){timeEl.innerHTML='<option value="">Najpierw wybierz datę</option>';return}
+ if(!db){manualTimes();msg('Wybierz preferowaną godzinę. Dostępność zostanie potwierdzona przez restaurację.',false);return}
+ timeEl.innerHTML='<option value="">Sprawdzam dostępność…</option>';
+ const {data,error}=await db.rpc('mojo_available_slots',{p_date:dateEl.value,p_guests:Number(guestsEl.value)});
+ if(error){timeEl.innerHTML='<option value="">Nie udało się sprawdzić</option>';msg('Nie udało się sprawdzić dostępności. Spróbuj ponownie.',true);return}
+ timeEl.innerHTML='<option value="">Wybierz godzinę</option>';(data||[]).forEach(s=>{let o=document.createElement('option');o.value=s.slot_time;o.textContent=s.slot_time.slice(0,5);timeEl.appendChild(o)});
+ if(!(data||[]).length)timeEl.innerHTML='<option value="">Brak dostępnych godzin</option>';
+}
+dateEl.addEventListener('change',loadTimes);guestsEl.addEventListener('change',loadTimes);
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim(),email=document.getElementById('email').value.trim(),date=dateEl.value,time=timeEl.value,guests=Number(guestsEl.value),note=document.getElementById('note').value.trim();
+ if(!time){msg('Wybierz preferowaną godzinę.',true);return}
+ if(!db){
+  const subject=encodeURIComponent('Prośba o rezerwację — MOJO');
+  const body=encodeURIComponent(`Dzień dobry,\n\nProszę o rezerwację w MOJO:\nImię i nazwisko: ${name}\nTelefon: ${phone}\nE-mail: ${email}\nData: ${date}\nGodzina: ${time}\nLiczba osób: ${guests}\nDodatkowe informacje: ${note||'brak'}\n\nProszę o potwierdzenie dostępności.\n`);
+  msg('Przygotowuję wiadomość e-mail. Po otwarciu aplikacji pocztowej kliknij „Wyślij”. Rezerwacja będzie potwierdzona dopiero przez MOJO.');
+  window.location.href=`mailto:kontakt@mojolublin.pl?subject=${subject}&body=${body}`;
+  return;
+ }
+ submit.disabled=true;submit.textContent='WYSYŁANIE…';
+ const {data,error}=await db.rpc('mojo_create_reservation',{p_name:name,p_phone:phone,p_email:email,p_date:date,p_time:time,p_guests:guests,p_note:note});
+ submit.disabled=false;submit.textContent='WYŚLIJ PROŚBĘ O REZERWACJĘ';
+ if(error){msg(error.message.includes('SLOT_FULL')?'Ta godzina nie jest już dostępna. Wybierz inny termin.':'Nie udało się wysłać rezerwacji. Sprawdź dane i spróbuj ponownie.',true);await loadTimes();return}
+ msg('Dziękujemy! Twoja prośba została wysłana. Rezerwacja oczekuje na potwierdzenie MOJO. Numer rezerwacji: '+data);form.reset();timeEl.innerHTML='<option value="">Najpierw wybierz datę</option>';
+});</script></body></html>
